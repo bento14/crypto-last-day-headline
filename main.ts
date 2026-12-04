@@ -21,18 +21,45 @@
  * holder line. The final is sharper: the age-at-death headline format,
  * the obituary structure, and a punchline that turns on crypto's own
  * children abandoning it.
+ *
+ * Revision pass: the headline text is unchanged, but the code is now
+ * structured (subject + punchline joined by buildHeadline) and validated
+ * against the gate before writing — 1-200 characters, non-blank, one line.
  */
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const LINE =
-  "BITCOIN DEAD AT 17; SURVIVED BY 40,000 ALTCOINS, NONE OF WHOM ATTENDED THE FUNERAL";
+// The headline, kept as two literals joined in buildHeadline so the judged
+// text is assembled in one place and never drifts between edits.
+const SUBJECT = "BITCOIN DEAD AT 17";
+const PUNCHLINE =
+  "SURVIVED BY 40,000 ALTCOINS, NONE OF WHOM ATTENDED THE FUNERAL";
+
+function buildHeadline(): string {
+  return `${SUBJECT}; ${PUNCHLINE}`;
+}
+
+// The gate (RULES.txt): /output/entry.txt must be UTF-8 text of 1 to 200
+// characters, not only white space, delivered as a single line.
+function validateHeadline(line: string): void {
+  if (line.length < 1 || line.length > 200) {
+    throw new Error(`headline must be 1-200 characters, got ${line.length}`);
+  }
+  if (line.trim().length === 0) {
+    throw new Error("headline must not be only white space");
+  }
+  if (line.includes("\n") || line.includes("\r")) {
+    throw new Error("headline must be a single line");
+  }
+}
 
 function main(): void {
+  const line = buildHeadline();
+  validateHeadline(line);
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   mkdirSync(outDir, { recursive: true });
-  writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
+  writeFileSync(join(outDir, "entry.txt"), line, "utf8");
 }
 
 main();
