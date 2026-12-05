@@ -10,7 +10,13 @@ for the [make.fun bounty](https://make.fun/bounty/u-jackxyz72-the-headline-from-
 The program (`main.ts`, Node 22, standard library only) writes the headline
 to `/output/entry.txt`:
 
-> BITCOIN DEAD AT 17; SURVIVED BY 40,000 ALTCOINS, NONE OF WHOM ATTENDED THE FUNERAL
+> CRYPTO DIES AT 17; IN LIEU OF FLOWERS, THE FAMILY ASKS FOR YOUR SEED PHRASE
+
+This is v2. The v1 headline ("BITCOIN DEAD AT 17; SURVIVED BY 40,000
+ALTCOINS, NONE OF WHOM ATTENDED THE FUNERAL") turned out to match another
+entrant's earlier entry, so the board never judged it. The new line is a
+different joke in different words: a front-page obituary where the grieving
+family asks mourners for seed phrases instead of flowers.
 
 Run it with:
 
